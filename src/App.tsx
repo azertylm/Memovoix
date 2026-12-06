@@ -81,8 +81,6 @@ interface SpeechRecognitionLike extends EventTarget {
 
 declare global {
   interface Window {
-    SpeechRecognition?: new () => SpeechRecognitionLike;
-    webkitSpeechRecognition?: new () => SpeechRecognitionLike;
     AlphabetteShell?: {
       getApiConfig: () => { provider: string; mode: string };
       getTheme: () => string;
@@ -501,7 +499,7 @@ export default function App() {
     }, 1000);
 
     const SpeechRec =
-      window.SpeechRecognition || window.webkitSpeechRecognition;
+      ((window.SpeechRecognition || window.webkitSpeechRecognition) as unknown as (new () => SpeechRecognitionLike) | undefined);
     if (SpeechRec) {
       try {
         const recognition = new SpeechRec();
@@ -1124,7 +1122,7 @@ export default function App() {
 
   const handleDictateFeedback = () => {
     const SpeechRec =
-      window.SpeechRecognition || window.webkitSpeechRecognition;
+      ((window.SpeechRecognition || window.webkitSpeechRecognition) as unknown as (new () => SpeechRecognitionLike) | undefined);
     if (!SpeechRec) {
       setFeedbackComment((prev) =>
         prev
